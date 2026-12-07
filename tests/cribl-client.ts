@@ -347,7 +347,7 @@ export class CriblClient {
       pack?: string | undefined;
       timeoutMs?: number;
       memoryMb?: number;
-      dropped?: boolean;
+      dropped?: boolean | undefined;
     } = {},
   ): Promise<CriblEvent[]> {
     const response = await this.call("post", "/preview", {
