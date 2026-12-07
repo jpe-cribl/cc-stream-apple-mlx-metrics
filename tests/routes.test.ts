@@ -100,6 +100,45 @@ describe("route structure", () => {
         ).not.toBe("main");
       }
     });
+
+    // Cribl passes events that match no route out of the pack unchanged, so
+    // the catch-all route (filter `true`) must come last, be final and enabled,
+    // and run a pipeline whose only enabled function drops everything.
+    it("catch-all route, if present, is last, final, enabled, and drops everything", () => {
+      const routes = loadRoutes().routes ?? [];
+      const idx = routes.findIndex(
+        (r) => parseSimpleFilter(r.filter).kind === "catchall",
+      );
+      if (idx === -1) return;
+      const catchall = routes[idx];
+      expect(
+        idx,
+        `Catch-all route '${catchall?.id}' must be the last route`,
+      ).toBe(routes.length - 1);
+      expect(
+        catchall?.final,
+        `Catch-all route '${catchall?.id}' must be final`,
+      ).toBe(true);
+      expect(
+        catchall?.disabled,
+        `Catch-all route '${catchall?.id}' must not be disabled`,
+      ).not.toBe(true);
+      const conf = yamlParse(
+        readFileSync(
+          path.join(PIPELINES_DIR, catchall?.pipeline ?? "", "conf.yml"),
+          "utf-8",
+        ),
+      ) as {
+        functions?: { id: string; filter?: string; disabled?: boolean }[];
+      };
+      const enabled = (conf.functions ?? []).filter(
+        (fn) => fn.disabled !== true,
+      );
+      expect(
+        enabled.map((fn) => [fn.id, parseSimpleFilter(fn.filter).kind]),
+        `Pipeline '${catchall?.pipeline}' must have exactly one enabled 'drop' function with filter true`,
+      ).toEqual([["drop", "catchall"]]);
+    });
   });
 });
 
@@ -118,6 +157,38 @@ describe("route flow (dynamic)", () => {
   for (const route of routesForFlow) {
     const routeId = route.id ?? "<anonymous>";
     const parsed = parseSimpleFilter(route.filter);
+
+    if (parsed.kind === "catchall") {
+      // The catch-all matches any event no earlier route consumed. An event
+      // with none of the earlier routes' fields matches none of them, so it
+      // reaches this route and must be dropped by its pipeline.
+      it(`${routeId} drops events no earlier route consumed`, async () => {
+        const event = { _raw: "{}", _time: Date.now() / 1000 };
+
+        const client = makeClient();
+        const packId = getInstalledPackId();
+        const sampleId = await client.saveSample(`route-flow-${route.id}`, [
+          event,
+        ]);
+        try {
+          const result = await client.runRouteFlow(sampleId, [event], {
+            pack: packId,
+            dropped: false,
+          });
+          expect(
+            result.route.id,
+            `Expected catch-all route '${route.id}' to match, but route '${result.route.id}' matched first.`,
+          ).toBe(route.id);
+          expect(
+            result.events.length,
+            `Pipeline '${result.pipeline}' passed an event the catch-all route should drop.`,
+          ).toBe(0);
+        } finally {
+          await client.deleteSample(sampleId);
+        }
+      });
+      continue;
+    }
 
     if (parsed.kind === "unsupported") {
       // Loud failure (not silent skip) — the harness can't auto-resolve this

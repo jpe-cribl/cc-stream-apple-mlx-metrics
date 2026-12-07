@@ -142,6 +142,10 @@ describe("parseSimpleFilter (teeth)", () => {
     }
   });
 
+  it("classifies the literal true as catchall", () => {
+    expect(parseSimpleFilter("true")).toEqual({ kind: "catchall" });
+  });
+
   it("classifies function calls as unsupported", () => {
     const parsed = parseSimpleFilter("includes(_raw, 'error')");
     expect(parsed.kind).toBe("unsupported");

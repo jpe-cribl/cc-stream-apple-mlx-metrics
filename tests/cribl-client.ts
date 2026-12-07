@@ -347,6 +347,7 @@ export class CriblClient {
       pack?: string | undefined;
       timeoutMs?: number;
       memoryMb?: number;
+      dropped?: boolean | undefined;
     } = {},
   ): Promise<CriblEvent[]> {
     const response = await this.call("post", "/preview", {
@@ -356,7 +357,7 @@ export class CriblClient {
         pipelineId: pipeline,
         level: 3,
         sampleId,
-        dropped: true,
+        dropped: options.dropped ?? true,
         cpuProfile: false,
         timeout: options.timeoutMs ?? 10_000,
         memory: options.memoryMb ?? 2048,
@@ -392,7 +393,10 @@ export class CriblClient {
   async runRouteFlow(
     sampleId: string,
     events: CriblEvent[],
-    options: { pack?: string | undefined } = {},
+    options: {
+      pack?: string | undefined;
+      dropped?: boolean | undefined;
+    } = {},
   ): Promise<RouteFlowResult> {
     const routeYml = path.join(PACK_ROOT, "default", "pipelines", "route.yml");
     const config = yamlParse(await readFile(routeYml, "utf-8")) as {
@@ -407,8 +411,9 @@ export class CriblClient {
         skippedFilters.push(parsed.expression);
         continue;
       }
-      const { field, value: expectedValue } = parsed;
-      const matches = events.some((event) => event[field] === expectedValue);
+      const matches =
+        parsed.kind === "catchall" ||
+        events.some((event) => event[parsed.field] === parsed.value);
       if (matches) {
         const output = await this.runPipeline(
           route.pipeline,
