@@ -407,8 +407,9 @@ export class CriblClient {
         skippedFilters.push(parsed.expression);
         continue;
       }
-      const { field, value: expectedValue } = parsed;
-      const matches = events.some((event) => event[field] === expectedValue);
+      const matches =
+        parsed.kind === "catchall" ||
+        events.some((event) => event[parsed.field] === parsed.value);
       if (matches) {
         const output = await this.runPipeline(
           route.pipeline,

@@ -38,9 +38,9 @@ routes:
   - id: default
     name: default
     final: true
-    disabled: true
+    disabled: false
     pipeline: drop_unmatched
-    description: Disabled so events no earlier route consumed are dropped, not forwarded by the implicit catch-all route.
+    description: Drops every event no earlier route consumed; without this route Cribl passes unmatched events out of the pack unchanged.
     enableOutputExpression: false
     targetContext: group
     filter: "true"
