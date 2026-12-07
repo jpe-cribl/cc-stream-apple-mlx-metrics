@@ -128,7 +128,9 @@ describe("route structure", () => {
           path.join(PIPELINES_DIR, catchall?.pipeline ?? "", "conf.yml"),
           "utf-8",
         ),
-      ) as { functions?: { id: string; filter?: string; disabled?: boolean }[] };
+      ) as {
+        functions?: { id: string; filter?: string; disabled?: boolean }[];
+      };
       const enabled = (conf.functions ?? []).filter(
         (fn) => fn.disabled !== true,
       );
