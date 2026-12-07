@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.10](https://github.com/jpe-cribl/cc-stream-apple-mlx-metrics/compare/v1.1.9...v1.1.10) (2026-12-07)
+
+
+### Bug Fixes
+
+* drop events that no pack route consumes ([#85](https://github.com/jpe-cribl/cc-stream-apple-mlx-metrics/issues/85)) ([98409d9](https://github.com/jpe-cribl/cc-stream-apple-mlx-metrics/commit/98409d9da31302c7dc3ea3795a4bd68657b760ad))
+
 ## [1.1.9](https://github.com/jpe-cribl/cc-stream-apple-mlx-metrics/compare/v1.1.8...v1.1.9) (2026-11-23)
 
 
