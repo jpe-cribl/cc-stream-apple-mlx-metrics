@@ -173,6 +173,7 @@ describe("route flow (dynamic)", () => {
         try {
           const result = await client.runRouteFlow(sampleId, [event], {
             pack: packId,
+            dropped: false,
           });
           expect(
             result.route.id,
