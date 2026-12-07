@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.11](https://github.com/jpe-cribl/cc-stream-apple-mlx-metrics/compare/v1.1.10...v1.1.11) (2026-12-07)
+
+
+### Bug Fixes
+
+* describe an unpublished third-party integration by role ([#87](https://github.com/jpe-cribl/cc-stream-apple-mlx-metrics/issues/87)) ([dfa551a](https://github.com/jpe-cribl/cc-stream-apple-mlx-metrics/commit/dfa551ab9bbb83bbe5275ebb84770f814cf684e8))
+
 ## [1.1.10](https://github.com/jpe-cribl/cc-stream-apple-mlx-metrics/compare/v1.1.9...v1.1.10) (2026-12-07)
 
 
