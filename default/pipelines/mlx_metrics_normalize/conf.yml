@@ -104,3 +104,7 @@ functions:
           metricType: gauge
         - inFieldName: node_cpu_percent_active_all
           metricType: gauge
+        - inFieldName: node_filesystem_size_bytes_all
+          metricType: gauge
+        - inFieldName: node_filesystem_used_percent_all
+          metricType: gauge

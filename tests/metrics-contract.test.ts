@@ -73,6 +73,8 @@ it("publishes both supported Apple MLX metric shapes", () => {
       "node_memory_used_percent",
       "node_memory_swap_used_bytes",
       "node_cpu_percent_active_all",
+      "node_filesystem_size_bytes_all",
+      "node_filesystem_used_percent_all",
     ].map((inFieldName) => ({ inFieldName, metricType: "gauge" })),
   });
 });
