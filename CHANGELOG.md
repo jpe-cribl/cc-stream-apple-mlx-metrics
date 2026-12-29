@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/jpe-cribl/cc-stream-apple-mlx-metrics/compare/v1.2.0...v1.3.0) (2026-12-29)
+
+
+### Features
+
+* report disk reads and writes per process ([#94](https://github.com/jpe-cribl/cc-stream-apple-mlx-metrics/issues/94)) ([96fc5fe](https://github.com/jpe-cribl/cc-stream-apple-mlx-metrics/commit/96fc5feff2567fe89305df0920173dede81cce2c))
+
 ## [1.2.0](https://github.com/jpe-cribl/cc-stream-apple-mlx-metrics/compare/v1.1.11...v1.2.0) (2026-12-29)
 
 
