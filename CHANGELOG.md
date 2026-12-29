@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/jpe-cribl/cc-stream-apple-mlx-metrics/compare/v1.1.11...v1.2.0) (2026-12-29)
+
+
+### Features
+
+* **metrics:** publish total disk size and percent used ([#91](https://github.com/jpe-cribl/cc-stream-apple-mlx-metrics/issues/91)) ([5f26896](https://github.com/jpe-cribl/cc-stream-apple-mlx-metrics/commit/5f26896524969715e19d9ab21c348eb501a91b05))
+
 ## [1.1.11](https://github.com/jpe-cribl/cc-stream-apple-mlx-metrics/compare/v1.1.10...v1.1.11) (2026-12-07)
 
 
