@@ -39,7 +39,7 @@ it("publishes both supported Apple MLX metric shapes", () => {
   ).toMatchObject({
     metricNameField: "_metric",
     valueField: "_value",
-    dimensions: ["*"],
+    dimensions: ["!_*", "*"],
   });
   // Process samples repeat their numeric process_* fields on every event, so
   // only these identifying fields may be dimensions.
@@ -86,10 +86,11 @@ it("aggregates per-process samples into native metrics by process set", () => {
       "utf8",
     ),
   ) as Pipeline;
-  const aggregation = (pipeline.functions ?? []).find(
+  const [aggregation, counters] = (pipeline.functions ?? []).filter(
     (fn) => fn.id === "aggregation",
   );
   expect(aggregation?.conf).toMatchObject({
+    passthrough: true,
     metricsMode: true,
     groupbys: ["host", "process_set"],
     cumulative: false,
@@ -98,6 +99,12 @@ it("aggregates per-process samples into native metrics by process set", () => {
     "sum(process_resident_memory_bytes).as(process_resident_memory_bytes)",
     "sum(process_num_threads).as(process_num_threads)",
     "sum(process_cpu_usage).as(process_cpu_usage)",
+  ]);
+  // A counter summed over a set falls when one process ends.
+  expect(counters?.conf?.groupbys).toEqual([
+    "host",
+    "process_set",
+    "process_pid",
   ]);
 });
 
