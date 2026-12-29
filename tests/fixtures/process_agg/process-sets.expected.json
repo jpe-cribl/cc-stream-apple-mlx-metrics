@@ -12,5 +12,14 @@
     "process_cpu_usage": 2,
     "source": "mlx:metrics",
     "index": "llm_metrics"
+  },
+  {
+    "host": "example",
+    "process_set": "example-set",
+    "process_pid": "4242",
+    "process_write_bytes_total": 2000,
+    "process_read_bytes_total": 1000,
+    "source": "mlx:metrics",
+    "index": "llm_metrics"
   }
 ]

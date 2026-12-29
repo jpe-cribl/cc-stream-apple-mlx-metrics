@@ -48,7 +48,8 @@ You need Cribl Stream 4.16 or later.
 - Disk: `node_filesystem_size_bytes_all`, `node_filesystem_used_percent_all`
 
 **MLX samples:** events with `sourcetype=mlx:metrics`, `_metric`, and `_value`. The metric takes its name from `_metric`.
-All other fields become dimensions. Process samples keep only the fields that identify the process, such as `model` and `process_pid`.
+All other fields become dimensions, except those whose name starts with `_`. Process samples keep only the fields that identify
+the process, such as `model` and `process_pid`.
 
 **MacMon samples:** events with `job=macmon` from a Prometheus scrape. The metric takes its name from `__name__`, and all labels
 become dimensions. If `host` is missing, it comes from `instance`. For example, this sample:
@@ -61,6 +62,12 @@ becomes the metric `macmon_fan_speed_rpm` with the value `1200` and the dimensio
 
 **Process groups:** events with `_metric=judge_process_start_time_seconds`. The Pack adds them up by `host` and `process_set` into
 `process_resident_memory_bytes`, `process_num_threads`, and `process_cpu_usage`.
+Once a minute, each process also reports `process_write_bytes_total` and `process_read_bytes_total` with its `process_pid`.
+Both count from the start of the process. To see what a group writes, add up the increases:
+
+```promql
+sum by (host, process_set) (increase(process_write_bytes_total[1h]))
+```
 
 ## Upgrades
 

@@ -4,11 +4,13 @@ asyncFuncTimeout: 1000
 description: >-
   Aggregates per-process samples by host and process set over 10 s windows
   and emits resident memory, thread count and CPU usage as native metrics.
+  Emits each process's disk write and read counters once a minute.
 functions:
   - id: aggregation
     filter: "true"
     disabled: false
     conf:
+      passthrough: true
       metricsMode: true
       aggregations:
         - "sum(process_resident_memory_bytes).as(process_resident_memory_bytes)"
@@ -18,6 +20,22 @@ functions:
         - host
         - process_set
       timeWindow: 10s
+      cumulative: false
+  # Counters since process start stay separate per process: a sum over a set
+  # falls when one process ends, and a rate would read that as a reset.
+  - id: aggregation
+    filter: process_pid !== undefined
+    disabled: false
+    conf:
+      metricsMode: true
+      aggregations:
+        - "max(process_write_bytes).as(process_write_bytes_total)"
+        - "max(process_read_bytes).as(process_read_bytes_total)"
+      groupbys:
+        - host
+        - process_set
+        - process_pid
+      timeWindow: 60s
       cumulative: false
   - id: eval
     filter: "true"

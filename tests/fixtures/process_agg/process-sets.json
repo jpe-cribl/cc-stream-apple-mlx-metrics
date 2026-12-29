@@ -9,6 +9,9 @@
     "process_set": "example-set",
     "process_resident_memory_bytes": 168427520,
     "process_num_threads": 26,
-    "process_cpu_usage": 2
+    "process_cpu_usage": 2,
+    "process_pid": "4242",
+    "process_write_bytes": 2000,
+    "process_read_bytes": 1000
   }
 ]

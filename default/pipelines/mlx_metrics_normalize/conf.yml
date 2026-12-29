@@ -82,6 +82,7 @@ functions:
       metricNameField: _metric
       valueField: _value
       dimensions:
+        - "!_*"
         - "*"
   - id: publish_metrics
     filter: "_metric === undefined"
